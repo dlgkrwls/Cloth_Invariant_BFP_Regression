@@ -1,0 +1,61 @@
+# Training Configuration for ResNet34
+training:
+  epochs: 100
+  warmup_epochs: 2
+  batch_size: 16  # ResNet34 is lighter, can use larger batch
+  num_workers: 4
+  seed: 42
+  start_epoch: 0
+
+# Model Configuration
+model:
+  encoder: "resnet34"
+  pretrained: true
+  img_size: 224
+  n_clothes: 6
+  n_cameras: 30
+
+# Experiment Mode
+experiment:
+  mode: "full"
+  use_camera_adv: false
+
+# Optimizer Configuration
+optimizer:
+  base_lr: 0.0001
+  warmup_lr: 0.000001
+  weight_decay: 0.0001
+  grad_clip: 5.0
+
+# Loss Weights
+loss:
+  lam_rec: 0.3
+  lam_align: 0.15
+  lam_nce: 0.8
+  lam_bfp: 1.0
+  lam_bfp_con: 5.0
+  lam_adv: 0.2
+  huber_delta: 1.0
+  nce_temp: 0.2
+
+# Adversarial Training
+adversarial:
+  grl_lambda: 1.0
+
+# Dataset Configuration
+dataset:
+  train_root: "D:/bfp_ours/dataset/Training"
+  valid_root: "D:/bfp_ours/dataset/Val"
+  naked_code: "01"
+  allowed_views: [1, 2, 3, 4, 5, 6, 29, 30, 31, 32]
+
+# Output Configuration
+output:
+  out_dir: "checkpoints/resnet34_full"
+  save_every: 10
+
+# Evaluation
+evaluation:
+  eval_only: false
+  ckpt: null
+  resume: null

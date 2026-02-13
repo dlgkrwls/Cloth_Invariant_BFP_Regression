@@ -1,0 +1,62 @@
+# Training Configuration
+training:
+  epochs: 100
+  warmup_epochs: 2
+  batch_size: 8
+  num_workers: 4
+  seed: 42
+  start_epoch: 0
+
+# Model Configuration
+model:
+  encoder: "darknet53"  # Options: "resnet34", "darknet53"
+  pretrained: true
+  img_size: 224
+  n_clothes: 6
+  n_cameras: 30
+
+# Experiment Mode
+# Options: "baseline", "no_rec", "no_nce", "no_adv", "adv", "rec", "nce", "full"
+experiment:
+  mode: "full"
+  use_camera_adv: false
+
+# Optimizer Configuration
+optimizer:
+  base_lr: 0.0001
+  warmup_lr: 0.000001
+  weight_decay: 0.0001
+  grad_clip: 5.0
+
+# Loss Weights
+loss:
+  lam_rec: 0.3       # Reconstruction loss weight
+  lam_align: 0.15    # Alignment loss weight
+  lam_nce: 0.8       # InfoNCE loss weight
+  lam_bfp: 1.0       # BFP regression loss weight
+  lam_bfp_con: 5.0   # BFP consistency loss weight
+  lam_adv: 0.2       # Adversarial loss weight
+  huber_delta: 1.0   # Huber loss delta
+  nce_temp: 0.2      # InfoNCE temperature
+
+# Adversarial Training
+adversarial:
+  grl_lambda: 1.0    # Gradient reversal lambda
+
+# Dataset Configuration
+dataset:
+  train_root: ""
+  valid_root: ""
+  naked_code: "01"
+  allowed_views: [1, 2, 3, 4, 5, 6, 29, 30, 31, 32]  # Camera views to use
+
+# Output Configuration
+output:
+  out_dir: "checkpoints/full"
+  save_every: 10  # Save checkpoint every N epochs
+
+# Evaluation
+evaluation:
+  eval_only: false
+  ckpt: null
+  resume: null
